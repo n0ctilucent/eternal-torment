@@ -1,4 +1,3 @@
-ACLOCAL_AMFLAGS = -I config/m4 -I aclocal
 SUBDIRS = src src/ass src/cube1 src/freeglut src/SpinningCube
 CLEANFILES = *~ 
 .PHONY: all-local clean-local

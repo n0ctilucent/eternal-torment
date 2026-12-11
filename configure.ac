@@ -7,6 +7,7 @@ dnl --- Initialize Automake ---
 dnl 'foreign' tells automake not to require GNU files like NEWS/AUTHORS
 dnl 'subdir-objects' is required since your source is inside src/
 AM_INIT_AUTOMAKE([foreign subdir-objects])
+AC_CANONICAL_HOST
 
 dnl --- Checks for programs ---
 AC_PROG_CC
@@ -17,6 +18,25 @@ dnl --- Native Assembly Support ---
 AM_PROG_AS
 AC_CHECK_PROG(HAVE_GDB, [gdb], [found], [not-found])
 AC_CHECK_PROG(HAVE_LD, [ld], [found], [not-found])
+AC_CHECK_PROG([HAVE_NASM], [nasm], [nasm])
+AC_CHECK_PROG([HAVE_YASM], [yasm], [yasm])
+
+is_aarch64=no
+AS_CASE([$host_cpu],
+  [aarch64*], [
+    AC_MSG_NOTICE([Detected 64-bit ARM architecture (AArch64)])
+    AC_DEFINE([IS_AARCH64], [1], [Building for 64-bit ARM])
+    is_aarch64=yes
+  ],
+  [arm*], [
+    AC_MSG_NOTICE([Detected 32-bit ARM architecture])
+  ],
+  [x86_64*|i?86*], [
+    AC_MSG_NOTICE([Detected x86 architecture])
+  ],
+  [AC_MSG_WARN([Unrecognized architecture: $host_cpu])]
+)
+AM_CONDITIONAL([IS_AARCH64], [test "$is_aarch64" = "yes"])
 
 dnl --- Checks for libraries ---
 dnl Using actual functions to ensure libraries are detected correctly

@@ -15,6 +15,8 @@
 
 # description: Standard bootstrap script to initialize the Autotools build system
 
+set -euo pipefail
+
 echo "(⊃｡•‿•｡)⊃━⭑･ﾟﾟ･:༅｡.｡༅: ﾟ: Initializing build system... ☽༓･˚⁺‧"
 
 # -i: install missing auxiliary files (like depcomp, compile, install-sh)

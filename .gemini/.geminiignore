@@ -8,16 +8,21 @@
 /aclocal/
 aclocal.m4
 compile
+config/
 config.guess
+config.h
+config.h.in
 config.log
 config.status
 config.sub
+configure
 depcomp
 install-sh
 missing
 stamp-h1
 .deps/
 .libs/
+Makefile
 Makefile.in
 
 # C & Assembly Compiled Objects
@@ -27,16 +32,23 @@ Makefile.in
 *.so
 *.out
 
-# Python Cache
+# Python Cache & Environments
 __pycache__/
 *.py[cod]
 *venv/
+.venv/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
 
-# OS/System Files
+# OS/IDE Files
 .DS_Store
 Thumbs.db
+.vscode/
 
-# Large/Derived Files
+# Large/Derived & Media Files
+/images/
+/static/images/
 *.pdf
 *.html
 *.png
@@ -46,6 +58,8 @@ Thumbs.db
 *.avif
 *.webp
 *.svg
+*.kra
+*.ppm
 
 # ML/Data (DVC-tracked, not source)
 models/ml-gnn/.dvc/
