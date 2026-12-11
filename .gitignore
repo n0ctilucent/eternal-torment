@@ -23,6 +23,8 @@ config.sub
 configure
 configure~
 configure.scan
+.deps/
+depcomp
 install-sh
 Makefile
 Makefile.in
